@@ -1,0 +1,19 @@
+services:
+  vertex-api:
+    image: vertex-api:local
+    container_name: vertex-api
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - data:/app/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/mur${SQLITE_NAME_SUFFIX:-mur.db}
+    restart: unless-stopped
+
+volumes:
+  data:
+    # Keep the existing Docker volume so the SQLite database is preserved.
+    name: ${COMPOSE_PROJECT_NAME:-backend}_mur${DATA_VOLUME_SUFFIX:-mur_data}
